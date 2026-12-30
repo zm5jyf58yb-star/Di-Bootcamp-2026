@@ -1,28 +1,49 @@
 CREATE TABLE actors (
-    actor_id SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
-    last_name VARCHAR(100) NOT NULL
-)
-INSERT INTO actors (first_name, last_name)
-VALUES
-    ('Tom', 'Hanks'),
-    ('Meryl', 'Streep'),
-    ('Denzel', 'Washington'),
-    ('Leonardo', 'DiCaprio'),
-    ('Natalie', 'Portman')
-SELECT * FROM actors
-SELECT COUNT(*) FROM actors
+    last_name VARCHAR(50) NOT NULL,
+    birth_date DATE NOT NULL
+;
+INSERT INTO actors (first_name, last_name, birth_date)
+VALUES ('win', '', '2007-05-23');
+-- is an empty string, not NULL,
+-- so it fits a VARCHAR NOT NULL column
 
-ALTER TABLE actors
-    ALTER COLUMN birth_date DROP NOT NULL,
-    ALTER COLUMN number_oscars DROP NOT NULL;
-SELECT * FROM actors
+SELECT COUNT(*) FROM actors;
 
-SELECT * FROM actors ORDER BY actor_id
-
-UPDATE actors SET actor_id = 6 WHERE actor_id = 14
-UPDATE actors SET actor_id = 7 WHERE actor_id = 15
-UPDATE actors SET actor_id = 8 WHERE actor_id = 16
-UPDATE actors SET actor_id = 9 WHERE actor_id = 17
-UPDATE actors SET actor_id = 10 WHERE actor_id = 18
 SELECT * FROM actors;
+
+INSERT INTO actors (first_name, last_name, birth_date)
+VALUES
+    ('Emma', 'Stone', '1988-11-06'),
+    ('Zendaya', 'Hok', '1996-09-01'),
+    ('Adele', 'Tom', '1988-05-05');
+SELECT * FROM actors;
+
+SELECT COUNT(*) FROM actors;
+-- Relult : 4
+
+INSERT INTO actors (first_name, last_name, birth_date)
+VALUES ('Tom','', '1956-07-09');
+-- is an empty string, not NULL,
+-- so it fits a VARCHAR NOT NULL column 
+
+INSERT INTO actors (first_name, last_name, birth_date)
+VALUES ('Tom', 'Hanks', '');
+-- invalid input syntax for type date: ""
+
+SELECT * FROM actors;
+
+DELETE FROM actors WHERE id IN (11, 12, 13);
+
+SELECT * FROM actors ORDER BY id;
+
+UPDATE actors SET id = 5 WHERE id = 7;
+UPDATE actors SET id = 6 WHERE id = 8;
+UPDATE actors SET id = 7 WHERE id = 9;
+UPDATE actors SET id = 8 WHERE id = 10;
+
+SELECT * FROM actors ORDER BY id;
+
+SELECT COUNT(*) FROM actors;
+-- Relult : 4
